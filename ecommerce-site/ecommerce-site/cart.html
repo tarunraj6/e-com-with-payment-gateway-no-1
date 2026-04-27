@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — Lumen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main class="container" style="padding:40px 20px">
+    <h1 class="page-title">Your cart</h1>
+    <p class="muted" id="cart-count" style="margin-top:6px">0 items</p>
+    <div id="cart-root"></div>
+  </main>
+  <footer class="site-footer">© <span id="year"></span> Lumen.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumen — Modern Shop</title>
+  <meta name="description" content="A clean, modern e-commerce demo with multi-gateway checkout via payment.network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="eyebrow">New season · Free delivery on every order</span>
+        <h1>Things worth<br/><span class="accent">keeping.</span></h1>
+        <p>A small, considered shop of objects we'd actually want to own. Pay with UPI, card or net banking — all in one tap.</p>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Featured product" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Shop the collection</h2>
+          <p><span id="product-count">8</span> carefully chosen pieces.</p>
+        </div>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">© <span id="year"></span> Lumen. Crafted as a payment.network demo.</footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+
+  <script src="https://ranvijay.capricorn.online/payment.network/pn-embed/3c1f4a5dd8c7337b3c15240adbb492a16b8c935e1b918f77.js" async></script>
+</body>
+</html>

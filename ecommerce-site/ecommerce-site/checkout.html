@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Lumen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!--
+    ============================================================
+    PAYMENT.NETWORK INTEGRATION — STEP 2 of the integration guide
+    ============================================================
+    Replace YOUR_TOKEN below with the tokenized script you get
+    from the payment.network dashboard AFTER whitelisting your
+    domain (Company → Domains & Scripts).
+    The crossorigin="anonymous" attribute is included as required.
+  -->
+  <script src="https://ranvijay.capricorn.online/payment.network/pn-embed/3c1f4a5dd8c7337b3c15240adbb492a16b8c935e1b918f77.js" async></script>
+  
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container" style="padding:40px 20px">
+    <h1 class="page-title">Checkout</h1>
+    <p class="muted" style="margin-top:6px">Order <span class="order-id" id="order-id"></span></p>
+
+    <div id="checkout-root">
+      <div class="checkout-layout">
+        <!-- Customer details form (Step 3 — required SDK fields: first_name, last_name, email, phone) -->
+        <div>
+          <section class="card-section">
+            <h2>Contact</h2>
+            <div class="fields cols-2">
+              <div class="field"><label for="first_name">First name *</label><input id="first_name" name="first_name" /></div>
+              <div class="field"><label for="last_name">Last name *</label><input id="last_name" name="last_name" /></div>
+              <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" /></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" /></div>
+            </div>
+          </section>
+
+          <section class="card-section" style="margin-top:24px">
+            <h2>Delivery address</h2>
+            <div class="fields">
+              <div class="field"><label for="address">Street address</label><input id="address" /></div>
+              <div class="fields cols-2">
+                <div class="field"><label for="city">City</label><input id="city" /></div>
+                <div class="field"><label for="pincode">PIN code</label><input id="pincode" /></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Order summary + Pay button -->
+        <aside>
+          <div class="card-section">
+            <h2>Your order</h2>
+            <div id="order-list" class="order-list"></div>
+            <div style="border-top:1px solid var(--border); margin-top:14px; padding-top:14px">
+              <div class="line"><span class="label muted">Subtotal</span><span id="subtotal">—</span></div>
+              <div class="line"><span class="label muted">Shipping</span><span class="free">FREE</span></div>
+              <div class="total"><span class="label muted">Total</span><span class="amount" id="total">—</span></div>
+            </div>
+          </div>
+
+          <!--
+            PAYMENT BUTTON — clicking this triggers the payment.network flow.
+            All wiring lives in js/checkout.js (initiatePayment + message listener).
+          -->
+          <button id="payBtn" class="btn btn-primary btn-lg btn-block" style="margin-top:18px">
+            Pay <span id="pay-amount"></span>
+          </button>
+
+          <p class="notice">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secured by payment.network — UPI, Cards & Net Banking. You'll choose a method on the next screen.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================
+       STEP 2: Three overlay containers required by the SDK
+       =================================================================== -->
+
+  <!-- 1. Method-selector iframe overlay -->
+  <div id="gatewayOverlay" class="pn-overlay">
+    <div class="pn-iframe-wrap">
+      <button id="gatewayClose" class="pn-iframe-close" aria-label="Close">×</button>
+      <div class="pn-iframe-box">
+        <iframe id="gatewayIframe" allow="payment" title="Payment method selector"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Processing overlay -->
+  <div id="processingOverlay" class="pn-overlay">
+    <div class="pn-processing">
+      <div class="pn-spinner"></div>
+      <h3>Processing Payment…</h3>
+      <p id="processingText">Please wait…</p>
+    </div>
+  </div>
+
+  <!-- 3. Result overlay (success iframe / failure card) -->
+  <div id="resultOverlay" class="pn-overlay">
+    <div class="pn-iframe-wrap">
+      <button id="resultClose" class="pn-iframe-close" aria-label="Close">×</button>
+      <div id="resultIframeBox" class="pn-iframe-box pn-result-box">
+        <iframe id="resultIframe" title="Receipt"></iframe>
+      </div>
+      <div id="resultCard" class="pn-fail-card" style="display:none">
+        <div class="x">×</div>
+        <h3>Payment Failed</h3>
+        <p id="resultMsg">Something went wrong. Please try again.</p>
+        <button id="retryBtn">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">© <span id="year"></span> Lumen.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

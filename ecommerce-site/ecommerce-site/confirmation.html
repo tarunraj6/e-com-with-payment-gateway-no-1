@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Confirmed — Lumen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container">
+    <div class="confirmation">
+      <div class="check">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h1>Thank you for your order!</h1>
+      <p class="muted" style="margin-top:8px">A confirmation has been sent to <strong id="conf-email"></strong>.</p>
+
+      <div class="receipt">
+        <div class="row"><span class="muted">Order ID</span><span class="order-id" id="conf-order"></span></div>
+        <div class="row" id="conf-txn-row" style="display:none"><span class="muted">Transaction</span><span class="order-id" id="conf-txn"></span></div>
+        <div class="row"><span class="muted">Amount paid</span><span id="conf-amount"></span></div>
+      </div>
+
+      <a href="index.html" class="btn btn-primary btn-lg" style="margin-top:32px">Continue shopping</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">© <span id="year"></span> Lumen.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/products.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>
